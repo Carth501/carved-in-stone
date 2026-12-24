@@ -1,0 +1,21 @@
+.site-header {
+	display: flex;
+	align-items: center;
+	min-height: 80px;
+	padding: 0 clamp(1rem, 4vw, 3rem);
+	background: #08060d;
+	box-sizing: border-box;
+}
+
+.site-header__brand {
+	display: inline-flex;
+	align-items: center;
+}
+
+.site-header__logo {
+	display: block;
+	width: auto;
+	height: 60px;
+	max-width: 100%;
+	object-fit: contain;
+}
