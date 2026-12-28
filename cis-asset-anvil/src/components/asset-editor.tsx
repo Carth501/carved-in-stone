@@ -4,6 +4,9 @@ import type { Asset } from "./asset-preview";
 import { hasCreatureTag, parseTags } from "./asset-tags";
 import "./asset-editor.css";
 
+const permanentTags = ["Creature", "Device", "Effect"] as const;
+const ephemeralTags = ["Spell"] as const;
+
 const initialAsset: Asset = {
 	name: "",
 	cost: "",
@@ -17,11 +20,28 @@ const initialAsset: Asset = {
 function AssetEditor() {
 	const [asset, setAsset] = useState(initialAsset);
 	const [showCombatValues, setShowCombatValues] = useState(false);
-	const hasCreature = hasCreatureTag(parseTags(asset.tags));
+	const tags = parseTags(asset.tags);
+	const hasCreature = hasCreatureTag(tags);
+	const hasPermanentTag = permanentTags.some((tag) => tags.includes(tag));
+	const hasEphemeralTag = ephemeralTags.some((tag) => tags.includes(tag));
 	const displayCombatValues = hasCreature || showCombatValues;
 
 	function updateAsset(field: keyof Asset, value: string) {
 		setAsset((current) => ({ ...current, [field]: value }));
+	}
+
+	function updateTag(tag: typeof permanentTags[number] | typeof ephemeralTags[number], checked: boolean) {
+		const selectedTags = new Set(parseTags(asset.tags));
+		if (checked) {
+			const isPermanentTag = permanentTags.some((permanentTag) => permanentTag === tag);
+			(isPermanentTag ? ephemeralTags : permanentTags).forEach((exclusiveTag) => selectedTags.delete(exclusiveTag));
+			selectedTags.add(tag);
+		} else {
+			selectedTags.delete(tag);
+		}
+
+		const nextTags = [...permanentTags, ...ephemeralTags].filter((availableTag) => selectedTags.has(availableTag));
+		updateAsset("tags", nextTags.join(", "));
 	}
 
 	return (
@@ -40,9 +60,36 @@ function AssetEditor() {
 					<label htmlFor="asset-artwork">Artwork URL</label>
 					<input id="asset-artwork" type="url" value={asset.artwork} onChange={(event) => updateAsset("artwork", event.target.value)} />
 
-					<label htmlFor="asset-tags">Tags</label>
-					<input id="asset-tags" value={asset.tags} onChange={(event) => updateAsset("tags", event.target.value)} aria-describedby="tags-help" />
-					<small id="tags-help">Separate tags with commas.</small>
+					<div className="asset-editor__tag-groups">
+						<fieldset>
+							<legend>Permanent</legend>
+							{permanentTags.map((tag) => (
+								<label className="asset-editor__tag-option" key={tag}>
+									<input
+										type="checkbox"
+										checked={tags.includes(tag)}
+										disabled={hasEphemeralTag}
+										onChange={(event) => updateTag(tag, event.target.checked)}
+									/>
+									{tag}
+								</label>
+							))}
+						</fieldset>
+						<fieldset>
+							<legend>Ephemeral</legend>
+							{ephemeralTags.map((tag) => (
+								<label className="asset-editor__tag-option" key={tag}>
+									<input
+										type="checkbox"
+										checked={tags.includes(tag)}
+										disabled={hasPermanentTag}
+										onChange={(event) => updateTag(tag, event.target.checked)}
+									/>
+									{tag}
+								</label>
+							))}
+						</fieldset>
+					</div>
 
 					{!hasCreature && (
 						<label className="asset-editor__combat-toggle">
@@ -56,7 +103,7 @@ function AssetEditor() {
 					)}
 
 					{displayCombatValues && (
-						<fieldset>
+						<fieldset className="asset-editor__combat-values">
 							<legend>Combat values</legend>
 							{(["offense", "defense", "regeneration"] as const).map((field) => (
 								<div className="asset-editor__combat-field" key={field}>
