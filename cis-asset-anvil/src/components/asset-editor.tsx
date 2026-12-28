@@ -16,6 +16,9 @@ const initialAsset: Asset = {
 
 function AssetEditor() {
 	const [asset, setAsset] = useState(initialAsset);
+	const [showCombatValues, setShowCombatValues] = useState(false);
+	const hasCreature = hasCreatureTag(parseTags(asset.tags));
+	const displayCombatValues = hasCreature || showCombatValues;
 
 	function updateAsset(field: keyof Asset, value: string) {
 		setAsset((current) => ({ ...current, [field]: value }));
@@ -41,7 +44,18 @@ function AssetEditor() {
 					<input id="asset-tags" value={asset.tags} onChange={(event) => updateAsset("tags", event.target.value)} aria-describedby="tags-help" />
 					<small id="tags-help">Separate tags with commas.</small>
 
-					{hasCreatureTag(parseTags(asset.tags)) && (
+					{!hasCreature && (
+						<label className="asset-editor__combat-toggle">
+							<input
+								type="checkbox"
+								checked={showCombatValues}
+								onChange={(event) => setShowCombatValues(event.target.checked)}
+							/>
+							Show combat values
+						</label>
+					)}
+
+					{displayCombatValues && (
 						<fieldset>
 							<legend>Combat values</legend>
 							{(["offense", "defense", "regeneration"] as const).map((field) => (
@@ -64,7 +78,7 @@ function AssetEditor() {
 			</section>
 			<section className="asset-editor__preview-panel" aria-labelledby="preview-heading">
 				<h2 id="preview-heading">Preview</h2>
-				<AssetPreview asset={asset} />
+				<AssetPreview asset={asset} showCombatValues={displayCombatValues} />
 			</section>
 		</main>
 	);

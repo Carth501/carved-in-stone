@@ -64,6 +64,20 @@
 	font-weight: 400;
 }
 
+.asset-editor__combat-toggle {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.asset-editor__form .asset-editor__combat-toggle input {
+	width: auto;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+}
+
 .asset-editor__combat-field {
 	display: grid;
 	gap: 0.5rem;

@@ -1,4 +1,4 @@
-import { hasCreatureTag, parseTags } from "./asset-tags";
+import { parseTags } from "./asset-tags";
 import "./asset-preview.css";
 
 export interface Asset {
@@ -11,7 +11,7 @@ export interface Asset {
 	regeneration: string;
 }
 
-function AssetPreview({ asset }: { asset: Asset }) {
+function AssetPreview({ asset, showCombatValues }: { asset: Asset; showCombatValues: boolean }) {
 	const costs = asset.cost.split("\n").map((cost) => cost.trim()).filter(Boolean);
 	const tags = parseTags(asset.tags);
 	const combatValues = [
@@ -31,7 +31,7 @@ function AssetPreview({ asset }: { asset: Asset }) {
 					<p className="asset-card__tags">{tags.join(" \u2022 ")}</p>
 				)}
 				<div className="asset-card__features" aria-label="Features" />
-				{hasCreatureTag(tags) && combatValues.length > 0 && (
+				{showCombatValues && combatValues.length > 0 && (
 					<dl className="asset-card__combat">
 						{combatValues.map(({ label, value }) => (
 							<div key={label}>
