@@ -54,11 +54,17 @@
 	border: 0;
 }
 
+.asset-editor__form > .asset-editor__asset-type-tags {
+	display: block;
+	margin: 1rem 0 0;
+	padding: 0;
+	border: 0;
+}
+
 .asset-editor__tag-groups {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 0.75rem;
-	margin-top: 1rem;
 }
 
 .asset-editor__form .asset-editor__tag-groups fieldset {
@@ -103,6 +109,16 @@
 	padding: 0;
 	border: 0;
 	background: transparent;
+}
+
+.asset-editor__form input.asset-editor__tag-input--error {
+	border-color: #d92d20;
+	outline: 1px solid #d92d20;
+	outline-offset: 1px;
+}
+
+.asset-editor__tag-error {
+	color: #b42318;
 }
 
 .asset-editor__combat-field {
