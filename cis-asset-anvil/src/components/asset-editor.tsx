@@ -1,13 +1,13 @@
 import { useState } from "react";
-import AssetPreview from "./asset-preview";
+import "./asset-editor.css";
 import type { Asset } from "./asset-preview";
+import AssetPreview from "./asset-preview";
+import { parseTags } from "./asset-tags";
 import { Card } from "./ui/card";
 import { Checkbox } from "./ui/checkbox";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
 import { Textarea } from "./ui/textarea";
-import { parseTags } from "./asset-tags";
-import "./asset-editor.css";
 
 const permanentTags = ["Creature", "Device", "Effect"] as const;
 const ephemeralTags = ["Spell"] as const;
@@ -30,10 +30,17 @@ function getCompatibleAssetTypeTags(tags: string[]): AssetTypeTag[] {
 	let selectedCategory: "permanent" | "ephemeral" | undefined;
 
 	for (const value of tags) {
-		const tag = assetTypeTags.find((assetTypeTag) => assetTypeTag.toLowerCase() === value.toLowerCase());
+		const tag = assetTypeTags.find(
+			(assetTypeTag) =>
+				assetTypeTag.toLowerCase() === value.toLowerCase(),
+		);
 		if (!tag) continue;
 
-		const category = permanentTags.some((permanentTag) => permanentTag === tag) ? "permanent" : "ephemeral";
+		const category = permanentTags.some(
+			(permanentTag) => permanentTag === tag,
+		)
+			? "permanent"
+			: "ephemeral";
 		if (selectedCategory && selectedCategory !== category) continue;
 
 		selectedCategory = category;
@@ -45,39 +52,60 @@ function getCompatibleAssetTypeTags(tags: string[]): AssetTypeTag[] {
 
 function hasConflictingAssetTypeTags(value: string) {
 	const tags = parseTags(value).map((tag) => tag.toLowerCase());
-	return permanentTags.some((tag) => tags.includes(tag.toLowerCase()))
-		&& ephemeralTags.some((tag) => tags.includes(tag.toLowerCase()));
+	return (
+		permanentTags.some((tag) => tags.includes(tag.toLowerCase())) &&
+		ephemeralTags.some((tag) => tags.includes(tag.toLowerCase()))
+	);
 }
 
 function AssetEditor() {
 	const [asset, setAsset] = useState(initialAsset);
 	const [showCombatValues, setShowCombatValues] = useState(false);
-	const [selectedTypeTags, setSelectedTypeTags] = useState<AssetTypeTag[]>([]);
+	const [selectedTypeTags, setSelectedTypeTags] = useState<AssetTypeTag[]>(
+		[],
+	);
 	const [tagInputError, setTagInputError] = useState(false);
 	const tags = parseTags(asset.tags);
 	const hasCreature = selectedTypeTags.includes("Creature");
-	const hasPermanentTag = selectedTypeTags.some((tag) => permanentTags.some((permanentTag) => permanentTag === tag));
-	const hasEphemeralTag = selectedTypeTags.some((tag) => ephemeralTags.some((ephemeralTag) => ephemeralTag === tag));
+	const hasPermanentTag = selectedTypeTags.some((tag) =>
+		permanentTags.some((permanentTag) => permanentTag === tag),
+	);
+	const hasEphemeralTag = selectedTypeTags.some((tag) =>
+		ephemeralTags.some((ephemeralTag) => ephemeralTag === tag),
+	);
 	const displayCombatValues = hasCreature || showCombatValues;
 
 	function updateAsset(field: keyof Asset, value: string) {
 		setAsset((current) => ({ ...current, [field]: value }));
 	}
 
-	function updateTag(tag: typeof permanentTags[number] | typeof ephemeralTags[number], checked: boolean) {
+	function updateTag(
+		tag: (typeof permanentTags)[number] | (typeof ephemeralTags)[number],
+		checked: boolean,
+	) {
 		const selectedTags = new Set(selectedTypeTags);
 		if (checked) {
-			const isPermanentTag = permanentTags.some((permanentTag) => permanentTag === tag);
-			(isPermanentTag ? ephemeralTags : permanentTags).forEach((exclusiveTag) => selectedTags.delete(exclusiveTag));
+			const isPermanentTag = permanentTags.some(
+				(permanentTag) => permanentTag === tag,
+			);
+			(isPermanentTag ? ephemeralTags : permanentTags).forEach(
+				(exclusiveTag) => selectedTags.delete(exclusiveTag),
+			);
 			selectedTags.add(tag);
 		} else {
 			selectedTags.delete(tag);
 		}
 
-		const otherTags = tags.filter((currentTag) =>
-			!assetTypeTags.some((assetTypeTag) => assetTypeTag.toLowerCase() === currentTag.toLowerCase())
+		const otherTags = tags.filter(
+			(currentTag) =>
+				!assetTypeTags.some(
+					(assetTypeTag) =>
+						assetTypeTag.toLowerCase() === currentTag.toLowerCase(),
+				),
 		);
-		const nextTypeTags = assetTypeTags.filter((availableTag) => selectedTags.has(availableTag));
+		const nextTypeTags = assetTypeTags.filter((availableTag) =>
+			selectedTags.has(availableTag),
+		);
 		setSelectedTypeTags(nextTypeTags);
 		setTagInputError(false);
 		updateAsset("tags", [...otherTags, ...nextTypeTags].join(", "));
@@ -91,9 +119,19 @@ function AssetEditor() {
 
 	return (
 		<main className="asset-editor">
-			<section className="asset-editor__form-panel" aria-labelledby="editor-heading">
-				<h1 id="editor-heading" className="mb-2 text-4xl font-semibold tracking-tight text-foreground">Asset editor</h1>
-				<p className="text-muted-foreground">Design your asset and see changes as you go.</p>
+			<section
+				className="asset-editor__form-panel"
+				aria-labelledby="editor-heading"
+			>
+				<h1
+					id="editor-heading"
+					className="mb-2 text-4xl font-semibold tracking-tight text-foreground"
+				>
+					Asset editor
+				</h1>
+				<p className="text-muted-foreground">
+					Design your asset and see changes as you go.
+				</p>
 				<form
 					className="mt-8 grid gap-4"
 					onSubmit={(event) => {
@@ -104,48 +142,111 @@ function AssetEditor() {
 					<Card className="gap-6">
 						<div className="grid gap-2">
 							<Label htmlFor="asset-name">Name</Label>
-							<Input id="asset-name" value={asset.name} onChange={(event) => updateAsset("name", event.target.value)} />
+							<Input
+								id="asset-name"
+								value={asset.name}
+								onChange={(event) =>
+									updateAsset("name", event.target.value)
+								}
+								autoComplete="off"
+							/>
 						</div>
 
 						<div className="grid gap-2">
 							<Label htmlFor="asset-cost">Cost</Label>
-							<Textarea id="asset-cost" value={asset.cost} onChange={(event) => updateAsset("cost", event.target.value)} aria-describedby="cost-help" rows={3} />
-							<p id="cost-help" className="text-sm text-muted-foreground">Enter one symbol per line, in display order.</p>
+							<Textarea
+								id="asset-cost"
+								value={asset.cost}
+								onChange={(event) =>
+									updateAsset("cost", event.target.value)
+								}
+								aria-describedby="cost-help"
+								rows={3}
+							/>
+							<p
+								id="cost-help"
+								className="text-sm text-muted-foreground"
+							>
+								Enter one symbol per line, in display order.
+							</p>
 						</div>
 
 						<div className="grid gap-2">
 							<Label htmlFor="asset-artwork">Artwork URL</Label>
-							<Input id="asset-artwork" type="url" value={asset.artwork} onChange={(event) => updateAsset("artwork", event.target.value)} />
+							<Input
+								id="asset-artwork"
+								type="url"
+								value={asset.artwork}
+								onChange={(event) =>
+									updateAsset("artwork", event.target.value)
+								}
+							/>
 						</div>
 
 						<fieldset className="grid gap-3">
-							<legend className="text-sm font-medium">Asset Type Tags</legend>
+							<legend className="text-sm font-medium">
+								Asset Type Tags
+							</legend>
 							<div className="grid grid-cols-2 gap-4">
 								<fieldset className="grid content-start gap-2">
-									<legend className="mb-1 text-sm font-medium text-muted-foreground">Permanent</legend>
+									<legend className="mb-1 text-sm font-medium text-muted-foreground">
+										Permanent
+									</legend>
 									{permanentTags.map((tag) => (
-										<div className="flex items-center gap-2" key={tag}>
+										<div
+											className="flex items-center gap-2"
+											key={tag}
+										>
 											<Checkbox
 												id={`asset-tag-${tag.toLowerCase()}`}
-												checked={selectedTypeTags.includes(tag)}
+												checked={selectedTypeTags.includes(
+													tag,
+												)}
 												disabled={hasEphemeralTag}
-												onCheckedChange={(checked) => updateTag(tag, checked === true)}
+												onCheckedChange={(checked) =>
+													updateTag(
+														tag,
+														checked === true,
+													)
+												}
 											/>
-											<Label htmlFor={`asset-tag-${tag.toLowerCase()}`} className="font-normal">{tag}</Label>
+											<Label
+												htmlFor={`asset-tag-${tag.toLowerCase()}`}
+												className="font-normal"
+											>
+												{tag}
+											</Label>
 										</div>
 									))}
 								</fieldset>
 								<fieldset className="grid content-start gap-2">
-									<legend className="mb-1 text-sm font-medium text-muted-foreground">Ephemeral</legend>
+									<legend className="mb-1 text-sm font-medium text-muted-foreground">
+										Ephemeral
+									</legend>
 									{ephemeralTags.map((tag) => (
-										<div className="flex items-center gap-2" key={tag}>
+										<div
+											className="flex items-center gap-2"
+											key={tag}
+										>
 											<Checkbox
 												id={`asset-tag-${tag.toLowerCase()}`}
-												checked={selectedTypeTags.includes(tag)}
+												checked={selectedTypeTags.includes(
+													tag,
+												)}
 												disabled={hasPermanentTag}
-												onCheckedChange={(checked) => updateTag(tag, checked === true)}
+												onCheckedChange={(checked) =>
+													updateTag(
+														tag,
+														checked === true,
+													)
+												}
 											/>
-											<Label htmlFor={`asset-tag-${tag.toLowerCase()}`} className="font-normal">{tag}</Label>
+											<Label
+												htmlFor={`asset-tag-${tag.toLowerCase()}`}
+												className="font-normal"
+											>
+												{tag}
+											</Label>
 										</div>
 									))}
 								</fieldset>
@@ -160,59 +261,114 @@ function AssetEditor() {
 								onChange={(event) => {
 									const value = event.target.value;
 									setTagInputError(false);
-									setSelectedTypeTags(getCompatibleAssetTypeTags(parseTags(value)));
+									setSelectedTypeTags(
+										getCompatibleAssetTypeTags(
+											parseTags(value),
+										),
+									);
 									updateAsset("tags", value);
 								}}
-								onBlur={(event) => validateTagInput(event.currentTarget.value)}
+								onBlur={(event) =>
+									validateTagInput(event.currentTarget.value)
+								}
 								aria-invalid={tagInputError}
-								aria-describedby={tagInputError ? "tags-help tags-error" : "tags-help"}
+								aria-describedby={
+									tagInputError
+										? "tags-help tags-error"
+										: "tags-help"
+								}
+								autoComplete="off"
 							/>
-							<p id="tags-help" className="text-sm text-muted-foreground">Separate tags with commas.</p>
+							<p
+								id="tags-help"
+								className="text-sm text-muted-foreground"
+							>
+								Separate tags with commas.
+							</p>
 							{tagInputError && (
-								<p id="tags-error" className="text-sm text-destructive">
-									Permanent and Ephemeral tags cannot be combined.
+								<p
+									id="tags-error"
+									className="text-sm text-destructive"
+								>
+									Permanent and Ephemeral tags cannot be
+									combined.
 								</p>
 							)}
 						</div>
 					</Card>
 
-					{!hasCreature && (
-						<div className="flex items-center gap-2">
-							<Checkbox
-								id="show-combat-values"
-								checked={showCombatValues}
-								onCheckedChange={(checked) => setShowCombatValues(checked === true)}
-							/>
-							<Label htmlFor="show-combat-values" className="font-normal">Show combat values</Label>
-						</div>
-					)}
-
-					{displayCombatValues && (
-						<Card className="gap-5">
-							<h2 className="text-lg font-semibold text-foreground">Combat values</h2>
-							<div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-								{(["offense", "defense", "regeneration"] as const).map((field) => (
-									<div className="grid gap-2" key={field}>
-										<Label htmlFor={`asset-${field}`}>{field[0].toUpperCase() + field.slice(1)}</Label>
-										<Input
-											id={`asset-${field}`}
-											type="number"
-											value={asset[field]}
-											onChange={(event) => updateAsset(field, event.target.value)}
-											onBlur={(event) => {
-												if (event.currentTarget.value === "") updateAsset(field, "0");
-											}}
-										/>
-									</div>
-								))}
+					<Card className="gap-5">
+						{!hasCreature && (
+							<div className="flex items-center gap-2">
+								<Checkbox
+									id="show-combat-values"
+									checked={showCombatValues}
+									onCheckedChange={(checked) =>
+										setShowCombatValues(checked === true)
+									}
+								/>
+								<Label
+									htmlFor="show-combat-values"
+									className="font-normal"
+								>
+									Show combat values
+								</Label>
 							</div>
-						</Card>
-					)}
+						)}
+
+						{displayCombatValues && (
+							<>
+								<h2 className="text-lg font-semibold text-foreground">
+									Combat values
+								</h2>
+								<div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+									{(
+										[
+											"offense",
+											"defense",
+											"regeneration",
+										] as const
+									).map((field) => (
+										<div className="grid gap-2" key={field}>
+											<Label htmlFor={`asset-${field}`}>
+												{field[0].toUpperCase() +
+													field.slice(1)}
+											</Label>
+											<Input
+												id={`asset-${field}`}
+												type="number"
+												value={asset[field]}
+												onChange={(event) =>
+													updateAsset(
+														field,
+														event.target.value,
+													)
+												}
+												onBlur={(event) => {
+													if (
+														event.currentTarget
+															.value === ""
+													)
+														updateAsset(field, "0");
+												}}
+											/>
+										</div>
+									))}
+								</div>
+							</>
+						)}
+					</Card>
 				</form>
 			</section>
-			<section className="asset-editor__preview-panel" aria-labelledby="preview-heading">
+			<section
+				className="asset-editor__preview-panel"
+				aria-labelledby="preview-heading"
+			>
 				<h2 id="preview-heading">Preview</h2>
-				<AssetPreview asset={asset} showCombatValues={displayCombatValues} />
+				<AssetPreview
+					asset={asset}
+					showCombatValues={displayCombatValues}
+				/>
 			</section>
 		</main>
 	);
