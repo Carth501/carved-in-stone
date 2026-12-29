@@ -1,6 +1,11 @@
 import { useState } from "react";
 import AssetPreview from "./asset-preview";
 import type { Asset } from "./asset-preview";
+import { Card } from "./ui/card";
+import { Checkbox } from "./ui/checkbox";
+import { Input } from "./ui/input";
+import { Label } from "./ui/label";
+import { Textarea } from "./ui/textarea";
 import { parseTags } from "./asset-tags";
 import "./asset-editor.css";
 
@@ -87,106 +92,121 @@ function AssetEditor() {
 	return (
 		<main className="asset-editor">
 			<section className="asset-editor__form-panel" aria-labelledby="editor-heading">
-				<h1 id="editor-heading">Asset editor</h1>
-				<p>Design your asset and see changes as you go.</p>
+				<h1 id="editor-heading" className="mb-2 text-4xl font-semibold tracking-tight text-foreground">Asset editor</h1>
+				<p className="text-muted-foreground">Design your asset and see changes as you go.</p>
 				<form
-					className="asset-editor__form"
+					className="mt-8 grid gap-4"
 					onSubmit={(event) => {
 						event.preventDefault();
 						validateTagInput(asset.tags);
 					}}
 				>
-					<label htmlFor="asset-name">Name</label>
-					<input id="asset-name" value={asset.name} onChange={(event) => updateAsset("name", event.target.value)} />
-
-					<label htmlFor="asset-cost">Cost</label>
-					<textarea id="asset-cost" value={asset.cost} onChange={(event) => updateAsset("cost", event.target.value)} aria-describedby="cost-help" rows={3} />
-					<small id="cost-help">Enter one symbol per line, in display order.</small>
-
-					<label htmlFor="asset-artwork">Artwork URL</label>
-					<input id="asset-artwork" type="url" value={asset.artwork} onChange={(event) => updateAsset("artwork", event.target.value)} />
-
-					<fieldset className="asset-editor__asset-type-tags">
-						<legend>Asset Type Tags</legend>
-						<div className="asset-editor__tag-groups">
-							<fieldset>
-								<legend>Permanent</legend>
-								{permanentTags.map((tag) => (
-									<label className="asset-editor__tag-option" key={tag}>
-										<input
-											type="checkbox"
-											checked={selectedTypeTags.includes(tag)}
-											disabled={hasEphemeralTag}
-											onChange={(event) => updateTag(tag, event.target.checked)}
-										/>
-										{tag}
-									</label>
-								))}
-							</fieldset>
-							<fieldset>
-								<legend>Ephemeral</legend>
-								{ephemeralTags.map((tag) => (
-									<label className="asset-editor__tag-option" key={tag}>
-										<input
-											type="checkbox"
-											checked={selectedTypeTags.includes(tag)}
-											disabled={hasPermanentTag}
-											onChange={(event) => updateTag(tag, event.target.checked)}
-										/>
-										{tag}
-									</label>
-								))}
-							</fieldset>
+					<Card className="gap-6">
+						<div className="grid gap-2">
+							<Label htmlFor="asset-name">Name</Label>
+							<Input id="asset-name" value={asset.name} onChange={(event) => updateAsset("name", event.target.value)} />
 						</div>
-					</fieldset>
 
-					<label htmlFor="asset-tags">Tags</label>
-					<input
-						id="asset-tags"
-						className={tagInputError ? "asset-editor__tag-input asset-editor__tag-input--error" : "asset-editor__tag-input"}
-						value={asset.tags}
-						onChange={(event) => {
-							const value = event.target.value;
-							setTagInputError(false);
-							setSelectedTypeTags(getCompatibleAssetTypeTags(parseTags(value)));
-							updateAsset("tags", value);
-						}}
-						onBlur={(event) => validateTagInput(event.currentTarget.value)}
-						aria-invalid={tagInputError}
-						aria-describedby={tagInputError ? "tags-help tags-error" : "tags-help"}
-					/>
-					<small id="tags-help">Separate tags with commas.</small>
-					{tagInputError && <small id="tags-error" className="asset-editor__tag-error">Permanent and Ephemeral tags cannot be combined.</small>}
+						<div className="grid gap-2">
+							<Label htmlFor="asset-cost">Cost</Label>
+							<Textarea id="asset-cost" value={asset.cost} onChange={(event) => updateAsset("cost", event.target.value)} aria-describedby="cost-help" rows={3} />
+							<p id="cost-help" className="text-sm text-muted-foreground">Enter one symbol per line, in display order.</p>
+						</div>
+
+						<div className="grid gap-2">
+							<Label htmlFor="asset-artwork">Artwork URL</Label>
+							<Input id="asset-artwork" type="url" value={asset.artwork} onChange={(event) => updateAsset("artwork", event.target.value)} />
+						</div>
+
+						<fieldset className="grid gap-3">
+							<legend className="text-sm font-medium">Asset Type Tags</legend>
+							<div className="grid grid-cols-2 gap-4">
+								<fieldset className="grid content-start gap-2">
+									<legend className="mb-1 text-sm font-medium text-muted-foreground">Permanent</legend>
+									{permanentTags.map((tag) => (
+										<div className="flex items-center gap-2" key={tag}>
+											<Checkbox
+												id={`asset-tag-${tag.toLowerCase()}`}
+												checked={selectedTypeTags.includes(tag)}
+												disabled={hasEphemeralTag}
+												onCheckedChange={(checked) => updateTag(tag, checked === true)}
+											/>
+											<Label htmlFor={`asset-tag-${tag.toLowerCase()}`} className="font-normal">{tag}</Label>
+										</div>
+									))}
+								</fieldset>
+								<fieldset className="grid content-start gap-2">
+									<legend className="mb-1 text-sm font-medium text-muted-foreground">Ephemeral</legend>
+									{ephemeralTags.map((tag) => (
+										<div className="flex items-center gap-2" key={tag}>
+											<Checkbox
+												id={`asset-tag-${tag.toLowerCase()}`}
+												checked={selectedTypeTags.includes(tag)}
+												disabled={hasPermanentTag}
+												onCheckedChange={(checked) => updateTag(tag, checked === true)}
+											/>
+											<Label htmlFor={`asset-tag-${tag.toLowerCase()}`} className="font-normal">{tag}</Label>
+										</div>
+									))}
+								</fieldset>
+							</div>
+						</fieldset>
+
+						<div className="grid gap-2">
+							<Label htmlFor="asset-tags">Tags</Label>
+							<Input
+								id="asset-tags"
+								value={asset.tags}
+								onChange={(event) => {
+									const value = event.target.value;
+									setTagInputError(false);
+									setSelectedTypeTags(getCompatibleAssetTypeTags(parseTags(value)));
+									updateAsset("tags", value);
+								}}
+								onBlur={(event) => validateTagInput(event.currentTarget.value)}
+								aria-invalid={tagInputError}
+								aria-describedby={tagInputError ? "tags-help tags-error" : "tags-help"}
+							/>
+							<p id="tags-help" className="text-sm text-muted-foreground">Separate tags with commas.</p>
+							{tagInputError && (
+								<p id="tags-error" className="text-sm text-destructive">
+									Permanent and Ephemeral tags cannot be combined.
+								</p>
+							)}
+						</div>
+					</Card>
 
 					{!hasCreature && (
-						<label className="asset-editor__combat-toggle">
-							<input
-								type="checkbox"
+						<div className="flex items-center gap-2">
+							<Checkbox
+								id="show-combat-values"
 								checked={showCombatValues}
-								onChange={(event) => setShowCombatValues(event.target.checked)}
+								onCheckedChange={(checked) => setShowCombatValues(checked === true)}
 							/>
-							Show combat values
-						</label>
+							<Label htmlFor="show-combat-values" className="font-normal">Show combat values</Label>
+						</div>
 					)}
 
 					{displayCombatValues && (
-						<fieldset className="asset-editor__combat-values">
-							<legend>Combat values</legend>
-							{(["offense", "defense", "regeneration"] as const).map((field) => (
-								<div className="asset-editor__combat-field" key={field}>
-									<label htmlFor={`asset-${field}`}>{field[0].toUpperCase() + field.slice(1)}</label>
-									<input
-										id={`asset-${field}`}
-										type="number"
-										value={asset[field]}
-										onChange={(event) => updateAsset(field, event.target.value)}
-										onBlur={(event) => {
-											if (event.currentTarget.value === "") updateAsset(field, "0");
-										}}
-									/>
-								</div>
-							))}
-						</fieldset>
+						<Card className="gap-5">
+							<h2 className="text-lg font-semibold text-foreground">Combat values</h2>
+							<div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+								{(["offense", "defense", "regeneration"] as const).map((field) => (
+									<div className="grid gap-2" key={field}>
+										<Label htmlFor={`asset-${field}`}>{field[0].toUpperCase() + field.slice(1)}</Label>
+										<Input
+											id={`asset-${field}`}
+											type="number"
+											value={asset[field]}
+											onChange={(event) => updateAsset(field, event.target.value)}
+											onBlur={(event) => {
+												if (event.currentTarget.value === "") updateAsset(field, "0");
+											}}
+										/>
+									</div>
+								))}
+							</div>
+						</Card>
 					)}
 				</form>
 			</section>

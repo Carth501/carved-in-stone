@@ -1,8 +1,32 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text-h);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+}
+
 :root {
   --text: #6b6375;
   --text-h: #08060d;
   --bg: #fff;
+  --card: #fff;
+  --card-foreground: #08060d;
   --border: #e5e4e7;
+  --input: #e5e4e7;
+  --ring: #aa3bff;
+  --primary: #aa3bff;
+  --primary-foreground: #fff;
+  --muted-foreground: #6b6375;
+  --destructive: #d92d20;
   --code-bg: #f4f3ec;
   --accent: #aa3bff;
   --accent-bg: rgba(170, 59, 255, 0.1);
@@ -35,7 +59,15 @@
     --text: #9ca3af;
     --text-h: #f3f4f6;
     --bg: #16171d;
+    --card: #1f2028;
+    --card-foreground: #f3f4f6;
     --border: #2e303a;
+    --input: #2e303a;
+    --ring: #c084fc;
+    --primary: #c084fc;
+    --primary-foreground: #16171d;
+    --muted-foreground: #9ca3af;
+    --destructive: #f87171;
     --code-bg: #1f2028;
     --accent: #c084fc;
     --accent-bg: rgba(192, 132, 252, 0.15);
