@@ -1,9 +1,12 @@
 import { parseTags } from "./asset-tags";
+import { costIcon } from "./asset-costs";
+import type { AspectCost } from "./asset-costs";
 import "./asset-preview.css";
 
 export interface Asset {
 	name: string;
-	cost: string;
+	cost: AspectCost[];
+	aspectlessCost: string;
 	artwork: string;
 	tags: string;
 	offense: string;
@@ -12,7 +15,6 @@ export interface Asset {
 }
 
 function AssetPreview({ asset, showCombatValues }: { asset: Asset; showCombatValues: boolean }) {
-	const costs = asset.cost.split("\n").map((cost) => cost.trim()).filter(Boolean);
 	const tags = parseTags(asset.tags);
 	const combatValues = [
 		{ label: "Offense", value: asset.offense },
@@ -42,9 +44,21 @@ function AssetPreview({ asset, showCombatValues }: { asset: Asset; showCombatVal
 					</dl>
 				)}
 			</div>
-			{costs.length > 0 && (
+			{(asset.cost.length > 0 || Number(asset.aspectlessCost) > 0) && (
 				<ul className="asset-card__cost" aria-label="Cost">
-					{costs.map((cost, index) => <li key={index}>{cost}</li>)}
+					{asset.cost.map((cost, index) => (
+						<li key={`${cost}-${index}`}>
+							<img src={costIcon(cost)} alt={`${cost} cost`} />
+						</li>
+					))}
+					{Number(asset.aspectlessCost) > 0 && (
+						<li className="asset-card__aspectless-cost">
+							<img src={costIcon("Aspectless")} alt="" />
+							<span aria-label={`${asset.aspectlessCost} aspectless cost`}>
+								{asset.aspectlessCost}
+							</span>
+						</li>
+					)}
 				</ul>
 			)}
 		</article>

@@ -67,17 +67,25 @@
 }
 
 .asset-card__cost li {
+	position: relative;
+	width: 2.25rem;
+	height: 2.25rem;
+}
+
+.asset-card__cost img {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.asset-card__aspectless-cost span {
+	position: absolute;
+	inset: 0;
 	display: grid;
 	place-items: center;
-	box-sizing: border-box;
-	width: 2.25rem;
-	min-height: 2.25rem;
-	padding: 0.2rem;
-	border: 1px solid #827460;
-	border-radius: 50%;
-	background: #eee3cb;
+	color: white;
+	font-size: 0.9rem;
 	font-weight: 700;
-	overflow-wrap: anywhere;
 }
 
 .asset-card__combat {

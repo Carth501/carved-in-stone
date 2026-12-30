@@ -23,6 +23,57 @@
 	align-self: flex-start;
 }
 
+.cost-add,
+.cost-remove {
+	position: relative;
+	width: 2.5rem;
+	height: 2.5rem;
+	padding: 0;
+	border: 0;
+	border-radius: 0.4rem;
+	background: transparent;
+	cursor: pointer;
+}
+
+.cost-add img,
+.cost-remove img {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.cost-add:focus-visible,
+.cost-remove:focus-visible {
+	outline: 2px solid var(--ring);
+	outline-offset: 2px;
+}
+
+.cost-remove__indicator {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	padding: 0.3rem;
+	color: #ff2d2d;
+	background: rgb(0 0 0 / 65%);
+	border-radius: 0.4rem;
+	opacity: 0;
+}
+
+.cost-remove:hover .cost-remove__indicator,
+.cost-remove:focus-visible .cost-remove__indicator {
+	opacity: 1;
+}
+
+.cost-aspectless__value {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	color: white;
+	font-weight: 700;
+}
+
 @media (max-width: 700px) {
 	.asset-editor {
 		grid-template-columns: 1fr;

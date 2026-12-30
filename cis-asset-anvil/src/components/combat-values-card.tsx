@@ -9,7 +9,7 @@ interface CombatValuesCardProps {
 	hasCreature: boolean;
 	showCombatValues: boolean;
 	displayCombatValues: boolean;
-	onAssetChange: (field: keyof Asset, value: string) => void;
+	onAssetChange: (field: Exclude<keyof Asset, "cost">, value: string) => void;
 	onShowCombatValuesChange: (show: boolean) => void;
 }
 

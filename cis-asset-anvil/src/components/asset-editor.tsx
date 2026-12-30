@@ -4,6 +4,7 @@ import CombatValuesCard from "./combat-values-card";
 import "./asset-editor.css";
 import AssetPreview from "./asset-preview";
 import type { Asset } from "./asset-preview";
+import type { AspectCost } from "./asset-costs";
 import { parseTags, hasCreatureTag } from "./asset-tags";
 import {
 	getCompatibleAssetTypeTags,
@@ -12,7 +13,8 @@ import {
 
 const initialAsset: Asset = {
 	name: "",
-	cost: "",
+	cost: [],
+	aspectlessCost: "0",
 	artwork: "",
 	tags: "",
 	offense: "0",
@@ -28,8 +30,12 @@ function AssetEditor() {
 	const hasCreature = hasCreatureTag(selectedTypeTags);
 	const displayCombatValues = hasCreature || showCombatValues;
 
-	function updateAsset(field: keyof Asset, value: string) {
+	function updateAsset(field: Exclude<keyof Asset, "cost">, value: string) {
 		setAsset((current) => ({ ...current, [field]: value }));
+	}
+
+	function updateCost(cost: AspectCost[]) {
+		setAsset((current) => ({ ...current, cost }));
 	}
 
 	return (
@@ -60,6 +66,7 @@ function AssetEditor() {
 						asset={asset}
 						tagInputError={tagInputError}
 						onAssetChange={updateAsset}
+						onCostChange={updateCost}
 						onTagInputErrorChange={setTagInputError}
 					/>
 					<CombatValuesCard
