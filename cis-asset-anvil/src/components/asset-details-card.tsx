@@ -1,7 +1,8 @@
-import type { Asset } from "./asset-preview";
-import { aspectCosts, costIcon } from "./asset-costs";
-import type { AspectCost } from "./asset-costs";
 import { X } from "lucide-react";
+import type { AspectCost } from "./asset-costs";
+import { aspectCosts, costIcon } from "./asset-costs";
+import type { Asset } from "./asset-preview";
+import { parseTags } from "./asset-tags";
 import {
 	assetTypeTags,
 	ephemeralTags,
@@ -9,7 +10,6 @@ import {
 	hasConflictingAssetTypeTags,
 	permanentTags,
 } from "./asset-type-tags";
-import { parseTags } from "./asset-tags";
 import { Card } from "./ui/card";
 import { Checkbox } from "./ui/checkbox";
 import { Input } from "./ui/input";
@@ -39,7 +39,10 @@ function AssetDetailsCard({
 		ephemeralTags.some((ephemeralTag) => ephemeralTag === tag),
 	);
 
-	function updateTag(tag: (typeof permanentTags)[number] | (typeof ephemeralTags)[number], checked: boolean) {
+	function updateTag(
+		tag: (typeof permanentTags)[number] | (typeof ephemeralTags)[number],
+		checked: boolean,
+	) {
 		const selectedTags = new Set(selectedTypeTags);
 		if (checked) {
 			const isPermanentTag = permanentTags.some(
@@ -74,14 +77,19 @@ function AssetDetailsCard({
 				<Input
 					id="asset-name"
 					value={asset.name}
-					onChange={(event) => onAssetChange("name", event.target.value)}
+					onChange={(event) =>
+						onAssetChange("name", event.target.value)
+					}
 					autoComplete="off"
 				/>
 			</div>
 
 			<fieldset className="grid gap-3">
 				<legend className="text-sm font-medium">Cost</legend>
-				<div className="flex min-h-10 flex-wrap items-center gap-2" aria-label="Current cost">
+				<div
+					className="flex min-h-10 flex-wrap items-center gap-2"
+					aria-label="Current cost"
+				>
 					{asset.cost.map((cost, index) => (
 						<button
 							key={`${cost}-${index}`}
@@ -89,11 +97,18 @@ function AssetDetailsCard({
 							className="cost-remove"
 							aria-label={`Remove one ${cost} cost`}
 							onClick={() =>
-								onCostChange(asset.cost.filter((_, costIndex) => costIndex !== index))
+								onCostChange(
+									asset.cost.filter(
+										(_, costIndex) => costIndex !== index,
+									),
+								)
 							}
 						>
 							<img src={costIcon(cost)} alt="" />
-							<X className="cost-remove__indicator" aria-hidden="true" />
+							<X
+								className="cost-remove__indicator"
+								aria-hidden="true"
+							/>
 						</button>
 					))}
 					{Number(asset.aspectlessCost) > 0 && (
@@ -102,19 +117,33 @@ function AssetDetailsCard({
 							className="cost-remove cost-aspectless"
 							aria-label="Remove one aspectless cost"
 							onClick={() =>
-								onAssetChange("aspectlessCost", String(Number(asset.aspectlessCost) - 1))
+								onAssetChange(
+									"aspectlessCost",
+									String(Number(asset.aspectlessCost) - 1),
+								)
 							}
 						>
 							<img src={costIcon("Aspectless")} alt="" />
-							<span className="cost-aspectless__value">{asset.aspectlessCost}</span>
-							<X className="cost-remove__indicator" aria-hidden="true" />
+							<span className="cost-aspectless__value">
+								{asset.aspectlessCost}
+							</span>
+							<X
+								className="cost-remove__indicator"
+								aria-hidden="true"
+							/>
 						</button>
 					)}
-					{asset.cost.length === 0 && Number(asset.aspectlessCost) === 0 && (
-						<span className="text-sm text-muted-foreground">No cost</span>
-					)}
+					{asset.cost.length === 0 &&
+						Number(asset.aspectlessCost) === 0 && (
+							<span className="text-sm text-muted-foreground">
+								No cost
+							</span>
+						)}
 				</div>
-				<div className="flex flex-wrap gap-2" aria-label="Add aspect costs">
+				<div
+					className="flex flex-wrap gap-2"
+					aria-label="Add aspect costs"
+				>
 					{aspectCosts.map((cost) => (
 						<button
 							key={cost}
@@ -129,22 +158,31 @@ function AssetDetailsCard({
 					))}
 				</div>
 				<div className="grid gap-2">
-					<Label htmlFor="asset-aspectless-cost">Aspectless cost</Label>
+					<Label htmlFor="asset-aspectless-cost">
+						Aspectless cost
+					</Label>
 					<Input
 						id="asset-aspectless-cost"
 						type="number"
 						min="0"
+						max="99"
 						step="1"
 						value={asset.aspectlessCost}
 						onChange={(event) => {
 							const value = event.target.value;
-							if (value === "" || (/^\d+$/.test(value) && Number.isSafeInteger(Number(value)))) {
+							if (
+								value === "" ||
+								(/^\d+$/.test(value) &&
+									Number.isSafeInteger(Number(value)))
+							) {
 								onAssetChange("aspectlessCost", value);
 							}
 						}}
 						onBlur={() => {
-							if (asset.aspectlessCost === "") onAssetChange("aspectlessCost", "0");
+							if (asset.aspectlessCost === "")
+								onAssetChange("aspectlessCost", "0");
 						}}
+						autoComplete="off"
 					/>
 				</div>
 			</fieldset>
@@ -224,11 +262,15 @@ function AssetDetailsCard({
 					}}
 					onBlur={(event) => {
 						onTagInputErrorChange(
-							hasConflictingAssetTypeTags(event.currentTarget.value),
+							hasConflictingAssetTypeTags(
+								event.currentTarget.value,
+							),
 						);
 					}}
 					aria-invalid={tagInputError}
-					aria-describedby={tagInputError ? "tags-help tags-error" : "tags-help"}
+					aria-describedby={
+						tagInputError ? "tags-help tags-error" : "tags-help"
+					}
 					autoComplete="off"
 				/>
 				<p id="tags-help" className="text-sm text-muted-foreground">
