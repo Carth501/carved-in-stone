@@ -15,6 +15,5 @@ export const aspectCosts = [
 export type AspectCost = (typeof aspectCosts)[number];
 
 export function costIcon(cost: AspectCost | "Aspectless") {
-	const filename = cost === "Deep" ? "deep" : cost;
-	return `${import.meta.env.BASE_URL}Icons/${filename}.png`;
+	return `${import.meta.env.BASE_URL}Icons/${cost}.png`;
 }
