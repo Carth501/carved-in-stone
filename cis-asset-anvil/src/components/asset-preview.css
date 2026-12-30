@@ -9,6 +9,7 @@
 	background: #d7cbb4;
 	box-shadow: var(--shadow);
 	color: #211b19;
+	font-family: "Marcellus", serif;
 }
 
 .asset-card__body {
@@ -22,7 +23,6 @@
 	padding: 0.6rem;
 	border: 1px solid #827460;
 	background: #eee3cb;
-	font-family: Georgia, serif;
 	font-size: 1.3rem;
 	overflow-wrap: anywhere;
 }
