@@ -3,7 +3,7 @@
 	align-items: center;
 	min-height: 80px;
 	padding: 0 clamp(1rem, 4vw, 3rem);
-	background: #08060d;
+	background: var(--site-header-background);
 	box-sizing: border-box;
 }
 

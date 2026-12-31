@@ -23,7 +23,10 @@ function AssetPreview({ asset, showCombatValues }: { asset: Asset; showCombatVal
 	].filter(({ value }) => value !== "");
 
 	return (
-		<article className="asset-card" aria-label="Asset preview">
+		<article
+			className={`asset-card${new Set(asset.cost).size > 1 ? " asset-card--multi-aspect" : ""}`}
+			aria-label="Asset preview"
+		>
 			<div className="asset-card__body">
 				<h3 className="asset-card__name">{asset.name || "Untitled asset"}</h3>
 				{asset.artwork.trim() && (

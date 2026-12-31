@@ -17,7 +17,7 @@
 :root {
   --text: #6b6375;
   --text-h: #08060d;
-  --bg: #fff;
+  --bg: #C9C1B2;
   --card: #fff;
   --card-foreground: #08060d;
   --border: #e5e4e7;
@@ -32,6 +32,16 @@
   --accent-bg: rgba(170, 59, 255, 0.1);
   --accent-border: rgba(170, 59, 255, 0.5);
   --social-bg: rgba(244, 243, 236, 0.5);
+  --asset-card-background: #d7cbb4;
+  --asset-card-multi-aspect-background: #c9c1b2;
+  --asset-card-foreground: #211b19;
+  --asset-card-frame: #28232c;
+  --asset-card-detail-background: #eee3cb;
+  --asset-card-detail-border: #827460;
+  --cost-value-foreground: #fff;
+  --cost-remove-foreground: #ff2d2d;
+  --cost-remove-background: rgb(0 0 0 / 65%);
+  --site-header-background: #08060d;
   --shadow:
     rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 

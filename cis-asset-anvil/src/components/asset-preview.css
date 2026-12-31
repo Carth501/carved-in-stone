@@ -4,12 +4,16 @@
 	width: min(100%, 360px);
 	min-height: 500px;
 	padding: 1rem 3.5rem 1rem 1rem;
-	border: 0.5rem solid #28232c;
+	border: 0.5rem solid var(--asset-card-frame);
 	border-radius: 1rem;
-	background: #d7cbb4;
+	background: var(--asset-card-background);
 	box-shadow: var(--shadow);
-	color: #211b19;
+	color: var(--asset-card-foreground);
 	font-family: "Marcellus", serif;
+}
+
+.asset-card--multi-aspect {
+	background: var(--asset-card-multi-aspect-background);
 }
 
 .asset-card__body {
@@ -21,8 +25,8 @@
 .asset-card__name {
 	margin: 0;
 	padding: 0.6rem;
-	border: 1px solid #827460;
-	background: #eee3cb;
+	border: 1px solid var(--asset-card-detail-border);
+	background: var(--asset-card-detail-background);
 	font-size: 1.3rem;
 	overflow-wrap: anywhere;
 }
@@ -32,15 +36,15 @@
 	box-sizing: border-box;
 	width: 100%;
 	aspect-ratio: 4 / 3;
-	border: 1px solid #827460;
+	border: 1px solid var(--asset-card-detail-border);
 	object-fit: cover;
 }
 
 .asset-card__tags {
 	padding: 0.4rem 0.6rem;
-	border: 1px solid #827460;
+	border: 1px solid var(--asset-card-detail-border);
 	border-top: 0;
-	background: #eee3cb;
+	background: var(--asset-card-detail-background);
 	font-size: 0.85rem;
 	font-weight: 600;
 	overflow-wrap: anywhere;
@@ -50,8 +54,8 @@
 	flex: 1;
 	min-height: 6rem;
 	margin-top: 0.75rem;
-	border: 1px solid #827460;
-	background: #eee3cb;
+	border: 1px solid var(--asset-card-detail-border);
+	background: var(--asset-card-detail-background);
 }
 
 .asset-card__cost {
@@ -83,7 +87,7 @@
 	inset: 0;
 	display: grid;
 	place-items: center;
-	color: white;
+	color: var(--cost-value-foreground);
 	font-size: 1.8rem;
 	font-weight: 700;
 }
@@ -98,8 +102,8 @@
 .asset-card__combat div {
 	min-width: 3.25rem;
 	padding: 0.25rem;
-	border: 1px solid #827460;
-	background: #eee3cb;
+	border: 1px solid var(--asset-card-detail-border);
+	background: var(--asset-card-detail-background);
 	text-align: center;
 }
 
