@@ -1,5 +1,4 @@
 import type { AspectCost } from "./asset-costs";
-import textureSvg from "./asset-texture.svg?raw";
 
 const aspectTextureSeeds: Record<AspectCost, number> = {
 	Bloom: 2,
@@ -15,24 +14,33 @@ const aspectTextureSeeds: Record<AspectCost, number> = {
 	Zeal: 12,
 };
 
-const textureSeedPattern = /(<feTurbulence\b[^>]*\bseed=")\d+(")/;
+const textureSettings = {
+	width: 800,
+	height: 800,
+	opacity: 1,
+	frequencyX: 0.004,
+	frequencyY: 0.007,
+};
 
 export function getAssetBackground(cost: readonly AspectCost[]) {
 	const aspectCount = new Set(cost).size;
 	const aspect = aspectCount === 1 ? cost[0] : undefined;
 	const seed = aspectCount > 1 ? 13 : aspect ? aspectTextureSeeds[aspect] : 1;
-
-	if (!textureSeedPattern.test(textureSvg)) {
-		throw new Error("Asset texture must have a numeric turbulence seed.");
-	}
-
-	const svg = textureSvg.replace(
-		textureSeedPattern,
-		(_match, start: string, end: string) => `${start}${seed}${end}`,
-	);
+	const textureCode = `<svg xmlns="http://www.w3.org/2000/svg" width="${textureSettings.width}" height="${textureSettings.height}">
+	<filter id="m" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+		<feTurbulence type="fractalNoise" baseFrequency="${textureSettings.frequencyX} ${textureSettings.frequencyY}" numOctaves="5" seed="${seed}"/>
+		<feColorMatrix values="0 0 0 0 0.35  0 0 0 0 0.36  0 0 0 0 0.39  1 0 0 0 0"/>
+		<feComponentTransfer>
+			<feFuncA type="table" tableValues="0 0 0 0 .8 0 0 0 0"/>
+		</feComponentTransfer>
+	</filter>
+	<rect opacity="${textureSettings.opacity}" width="100%" height="100%" filter="url(#m)"/>
+</svg>`;
 
 	return {
-		backgroundColor: aspect ? `var(--aspect-${aspect.toLowerCase()})` : undefined,
-		backgroundImage: `url("data:image/svg+xml,${encodeURIComponent(svg)}")`,
+		backgroundColor: aspect
+			? `var(--aspect-${aspect.toLowerCase()})`
+			: undefined,
+		backgroundImage: `url("data:image/svg+xml,${encodeURIComponent(textureCode)}")`,
 	};
 }
