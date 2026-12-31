@@ -12,10 +12,6 @@
 	font-family: "Marcellus", serif;
 }
 
-.asset-card--multi-aspect {
-	background: var(--asset-card-multi-aspect-background);
-}
-
 .asset-card__body {
 	display: flex;
 	flex-direction: column;

@@ -16,6 +16,7 @@ export interface Asset {
 
 function AssetPreview({ asset, showCombatValues }: { asset: Asset; showCombatValues: boolean }) {
 	const tags = parseTags(asset.tags);
+	const aspect = new Set(asset.cost).size === 1 ? asset.cost[0] : undefined;
 	const combatValues = [
 		{ label: "Offense", value: asset.offense },
 		{ label: "Defense", value: asset.defense },
@@ -24,7 +25,8 @@ function AssetPreview({ asset, showCombatValues }: { asset: Asset; showCombatVal
 
 	return (
 		<article
-			className={`asset-card${new Set(asset.cost).size > 1 ? " asset-card--multi-aspect" : ""}`}
+			className="asset-card"
+			style={aspect ? { backgroundColor: `var(--aspect-${aspect.toLowerCase()})` } : undefined}
 			aria-label="Asset preview"
 		>
 			<div className="asset-card__body">
