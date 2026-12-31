@@ -17,9 +17,9 @@ const aspectTextureSeeds: Record<AspectCost, number> = {
 const textureSettings = {
 	width: 800,
 	height: 800,
-	opacity: 1,
-	frequencyX: 0.004,
-	frequencyY: 0.007,
+	opacity: 0.25,
+	frequencyX: 0.04,
+	frequencyY: 0.14,
 };
 
 export function getAssetBackground(cost: readonly AspectCost[]) {
