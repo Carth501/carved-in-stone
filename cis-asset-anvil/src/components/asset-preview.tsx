@@ -27,7 +27,7 @@ function AssetPreview({
 		{ label: "Offense", value: asset.offense },
 		{ label: "Defense", value: asset.defense },
 		{ label: "Regeneration", value: asset.regeneration },
-	].filter(({ value }) => value !== 0);
+	];
 
 	return (
 		<article
@@ -60,8 +60,12 @@ function AssetPreview({
 					<dl className="asset-card__combat">
 						{combatValues.map(({ label, value }) => (
 							<div key={label}>
-								<dt>{label}</dt>
-								<dd>{value}</dd>
+								<dd>
+									{label === "Regeneration" && value > 0
+										? "+"
+										: ""}
+									{value}
+								</dd>
 							</div>
 						))}
 					</dl>

@@ -103,11 +103,6 @@
 	text-align: center;
 }
 
-.asset-card__combat dt {
-	font-size: 0.6rem;
-	line-height: 1.2;
-}
-
 .asset-card__combat dd {
 	margin: 0;
 	font-weight: 700;
