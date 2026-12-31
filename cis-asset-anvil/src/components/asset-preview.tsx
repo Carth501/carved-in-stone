@@ -1,3 +1,4 @@
+import { getAssetBackground } from "./asset-background";
 import type { AspectCost } from "./asset-costs";
 import { costIcon } from "./asset-costs";
 import "./asset-preview.css";
@@ -22,7 +23,6 @@ function AssetPreview({
 	showCombatValues: boolean;
 }) {
 	const tags = parseTags(asset.tags);
-	const aspect = new Set(asset.cost).size === 1 ? asset.cost[0] : undefined;
 	const combatValues = [
 		{ label: "Offense", value: asset.offense },
 		{ label: "Defense", value: asset.defense },
@@ -32,13 +32,7 @@ function AssetPreview({
 	return (
 		<article
 			className="asset-card"
-			style={
-				aspect
-					? {
-							backgroundColor: `var(--aspect-${aspect.toLowerCase()})`,
-						}
-					: undefined
-			}
+			style={getAssetBackground(asset.cost)}
 			aria-label="Asset preview"
 		>
 			<div className="asset-card__body">
