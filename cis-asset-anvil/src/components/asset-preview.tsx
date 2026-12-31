@@ -1,7 +1,7 @@
-import { parseTags } from "./asset-tags";
-import { costIcon } from "./asset-costs";
 import type { AspectCost } from "./asset-costs";
+import { costIcon } from "./asset-costs";
 import "./asset-preview.css";
+import { parseTags } from "./asset-tags";
 
 export interface Asset {
 	name: string;
@@ -9,30 +9,48 @@ export interface Asset {
 	aspectlessCost: string;
 	artwork: string;
 	tags: string;
-	offense: string;
-	defense: string;
-	regeneration: string;
+	offense: number;
+	defense: number;
+	regeneration: number;
 }
 
-function AssetPreview({ asset, showCombatValues }: { asset: Asset; showCombatValues: boolean }) {
+function AssetPreview({
+	asset,
+	showCombatValues,
+}: {
+	asset: Asset;
+	showCombatValues: boolean;
+}) {
 	const tags = parseTags(asset.tags);
 	const aspect = new Set(asset.cost).size === 1 ? asset.cost[0] : undefined;
 	const combatValues = [
 		{ label: "Offense", value: asset.offense },
 		{ label: "Defense", value: asset.defense },
 		{ label: "Regeneration", value: asset.regeneration },
-	].filter(({ value }) => value !== "");
+	].filter(({ value }) => value !== 0);
 
 	return (
 		<article
 			className="asset-card"
-			style={aspect ? { backgroundColor: `var(--aspect-${aspect.toLowerCase()})` } : undefined}
+			style={
+				aspect
+					? {
+							backgroundColor: `var(--aspect-${aspect.toLowerCase()})`,
+						}
+					: undefined
+			}
 			aria-label="Asset preview"
 		>
 			<div className="asset-card__body">
-				<h3 className="asset-card__name">{asset.name || "Untitled asset"}</h3>
+				<h3 className="asset-card__name">
+					{asset.name || "Untitled asset"}
+				</h3>
 				{asset.artwork.trim() && (
-					<img className="asset-card__artwork" src={asset.artwork.trim()} alt="" />
+					<img
+						className="asset-card__artwork"
+						src={asset.artwork.trim()}
+						alt=""
+					/>
 				)}
 				{tags.length > 0 && (
 					<p className="asset-card__tags">{tags.join(" \u2022 ")}</p>
@@ -59,7 +77,9 @@ function AssetPreview({ asset, showCombatValues }: { asset: Asset; showCombatVal
 					{Number(asset.aspectlessCost) > 0 && (
 						<li className="asset-card__aspectless-cost">
 							<img src={costIcon("Aspectless")} alt="" />
-							<span aria-label={`${asset.aspectlessCost} aspectless cost`}>
+							<span
+								aria-label={`${asset.aspectlessCost} aspectless cost`}
+							>
 								{asset.aspectlessCost}
 							</span>
 						</li>

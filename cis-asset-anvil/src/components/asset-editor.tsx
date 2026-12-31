@@ -17,9 +17,9 @@ const initialAsset: Asset = {
 	aspectlessCost: "0",
 	artwork: "",
 	tags: "",
-	offense: "0",
-	defense: "0",
-	regeneration: "0",
+	offense: 0,
+	defense: 0,
+	regeneration: 0,
 };
 
 function AssetEditor() {
@@ -30,7 +30,10 @@ function AssetEditor() {
 	const hasCreature = hasCreatureTag(selectedTypeTags);
 	const displayCombatValues = hasCreature || showCombatValues;
 
-	function updateAsset(field: Exclude<keyof Asset, "cost">, value: string) {
+	function updateAsset<Field extends Exclude<keyof Asset, "cost">>(
+		field: Field,
+		value: Asset[Field],
+	) {
 		setAsset((current) => ({ ...current, [field]: value }));
 	}
 

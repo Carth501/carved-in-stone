@@ -1,16 +1,54 @@
+import { useState } from "react";
 import type { Asset } from "./asset-preview";
 import { Card } from "./ui/card";
 import { Checkbox } from "./ui/checkbox";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
 
+type CombatValueField = "offense" | "defense" | "regeneration";
+
 interface CombatValuesCardProps {
 	asset: Asset;
 	hasCreature: boolean;
 	showCombatValues: boolean;
 	displayCombatValues: boolean;
-	onAssetChange: (field: Exclude<keyof Asset, "cost">, value: string) => void;
+	onAssetChange: (field: CombatValueField, value: number) => void;
 	onShowCombatValuesChange: (show: boolean) => void;
+}
+
+function CombatValueInput({
+	field,
+	value,
+	onAssetChange,
+}: {
+	field: CombatValueField;
+	value: number;
+	onAssetChange: CombatValuesCardProps["onAssetChange"];
+}) {
+	const [draft, setDraft] = useState<string | null>(null);
+
+	return (
+		<div className="grid gap-2">
+			<Label htmlFor={`asset-${field}`}>
+				{field[0].toUpperCase() + field.slice(1)}
+			</Label>
+			<Input
+				id={`asset-${field}`}
+				type="number"
+				value={draft ?? value}
+				onChange={(event) => {
+					const input = event.currentTarget;
+					setDraft(input.value);
+					if (input.value === "") {
+						onAssetChange(field, 0);
+					} else if (Number.isFinite(input.valueAsNumber)) {
+						onAssetChange(field, input.valueAsNumber);
+					}
+				}}
+				onBlur={() => setDraft(null)}
+			/>
+		</div>
+	);
 }
 
 function CombatValuesCard({
@@ -50,24 +88,12 @@ function CombatValuesCard({
 						{(
 							["offense", "defense", "regeneration"] as const
 						).map((field) => (
-							<div className="grid gap-2" key={field}>
-								<Label htmlFor={`asset-${field}`}>
-									{field[0].toUpperCase() + field.slice(1)}
-								</Label>
-								<Input
-									id={`asset-${field}`}
-									type="number"
-									value={asset[field]}
-									onChange={(event) =>
-										onAssetChange(field, event.target.value)
-									}
-									onBlur={(event) => {
-										if (event.currentTarget.value === "") {
-											onAssetChange(field, "0");
-										}
-									}}
-								/>
-							</div>
+							<CombatValueInput
+								key={field}
+								field={field}
+								value={asset[field]}
+								onAssetChange={onAssetChange}
+							/>
 						))}
 					</div>
 				</>

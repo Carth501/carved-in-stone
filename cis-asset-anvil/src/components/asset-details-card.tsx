@@ -18,7 +18,10 @@ import { Label } from "./ui/label";
 interface AssetDetailsCardProps {
 	asset: Asset;
 	tagInputError: boolean;
-	onAssetChange: (field: Exclude<keyof Asset, "cost">, value: string) => void;
+	onAssetChange: (
+		field: "name" | "aspectlessCost" | "artwork" | "tags",
+		value: string,
+	) => void;
 	onCostChange: (cost: AspectCost[]) => void;
 	onTagInputErrorChange: (hasError: boolean) => void;
 }
