@@ -86,6 +86,7 @@ function AssetPreview({
 	const [featuresOverflow, setFeaturesOverflow] = useState(false);
 	const [detailsOverflow, setDetailsOverflow] = useState(false);
 	const tags = parseTags(asset.tags);
+	const hasCost = asset.cost.length > 0 || Number(asset.aspectlessCost) > 0;
 	const combatValues = [
 		{ label: "Offense", value: asset.offense },
 		{ label: "Defense", value: asset.defense },
@@ -164,7 +165,7 @@ function AssetPreview({
 		<>
 			<article
 				ref={cardRef}
-				className={`asset-card${showCombatValues ? " asset-card--combat" : ""}`}
+				className={`asset-card${showCombatValues ? " asset-card--combat" : ""}${hasCost ? "" : " asset-card--no-cost"}`}
 				style={{ ...getAssetBackground(asset.cost), ...featureStyle }}
 				aria-label="Asset preview"
 			>
@@ -240,10 +241,9 @@ function AssetPreview({
 						)}
 					</div>
 				</div>
-				<div className="asset-card__cost-container">
-					<div>
-						{(asset.cost.length > 0 ||
-							Number(asset.aspectlessCost) > 0) && (
+				{hasCost && (
+					<div className="asset-card__cost-container">
+						<div>
 							<ul className="asset-card__cost" aria-label="Cost">
 								{Number(asset.aspectlessCost) > 0 && (
 									<li className="asset-card__aspectless-cost">
@@ -269,9 +269,9 @@ function AssetPreview({
 									),
 								)}
 							</ul>
-						)}
+						</div>
 					</div>
-				</div>
+				)}
 			</article>
 			{featuresOverflow && (
 				<p className="asset-card__overflow-warning" role="status">

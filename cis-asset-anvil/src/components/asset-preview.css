@@ -20,6 +20,12 @@
   	font-family: "Lora", serif;
 }
 
+.asset-card--no-cost {
+	--combat-overhang: 0px;
+	grid-template-columns: minmax(0, 1fr);
+	column-gap: 0;
+}
+
 .asset-card__body {
 	display: flex;
 	flex-direction: column;
