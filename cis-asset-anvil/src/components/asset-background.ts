@@ -28,7 +28,9 @@ export function getAssetBackground(cost: readonly AspectCost[]) {
 	const seed = aspectCount > 1 ? 13 : aspect ? aspectTextureSeeds[aspect] : 1;
 	const backgroundColor = aspect
 		? `var(--aspect-${aspect.toLowerCase()})`
-		: "var(--asset-card-background)";
+		: aspectCount > 1
+			? "var(--aspect-multi)"
+			: "var(--aspectless)";
 	const textureCode = `<svg xmlns="http://www.w3.org/2000/svg" width="${textureSettings.width}" height="${textureSettings.height}">
 	<filter id="m" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
 		<feTurbulence type="fractalNoise" baseFrequency="${textureSettings.frequencyX} ${textureSettings.frequencyY}" numOctaves="5" seed="${seed}"/>

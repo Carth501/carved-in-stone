@@ -14,7 +14,7 @@
 	padding: .5rem .5rem .5rem .5rem;
 	border: 0.5rem solid var(--asset-card-frame);
 	border-radius: 1rem;
-	background: var(--asset-card-background);
+	background: var(--aspectless);
 	box-shadow: var(--shadow);
 	color: var(--asset-card-foreground);
   	font-family: "Lora", serif;
