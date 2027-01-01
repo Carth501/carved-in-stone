@@ -35,10 +35,10 @@
 
 .asset-card__name {
 	margin: 0;
-	padding: 0.6rem;
+	padding: 0.4rem;
 	border: 1px solid var(--asset-card-detail-border);
 	background: var(--asset-card-detail-background);
-	font-size: 1.3rem;
+	font-size: 1.2rem;
 	max-height: 25%;
 	overflow: hidden;
 	overflow-wrap: anywhere;
@@ -56,11 +56,11 @@
 }
 
 .asset-card__tags {
-	padding: 0.4rem 0.6rem;
+	padding: 0.3rem 0.4rem;
 	border: 1px solid var(--asset-card-detail-border);
 	border-top: 0;
 	background: var(--asset-card-detail-background);
-	font-size: 0.85rem;
+	font-size: 0.75rem;
 	font-weight: 600;
 	max-height: 25%;
 	overflow: hidden;
@@ -124,6 +124,7 @@
 	font-size: 0.85rem;
 	overflow-wrap: anywhere;
 	white-space: pre-wrap;
+	line-height: 1rem;
 }
 
 .asset-card__feature-exclusion {
