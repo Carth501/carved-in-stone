@@ -164,8 +164,8 @@ function AssetPreview({
 		<>
 			<article
 				ref={cardRef}
-				className="asset-card"
-				style={getAssetBackground(asset.cost)}
+				className={`asset-card${showCombatValues ? " asset-card--combat" : ""}`}
+				style={{ ...getAssetBackground(asset.cost), ...featureStyle }}
 				aria-label="Asset preview"
 			>
 				<div className="asset-card__body">
@@ -187,7 +187,6 @@ function AssetPreview({
 					<div
 						ref={featureAreaRef}
 						className={`asset-card__feature-area${showCombatValues ? " asset-card__feature-area--combat" : ""}`}
-						style={featureStyle}
 					>
 						<div
 							className="asset-card__features"
