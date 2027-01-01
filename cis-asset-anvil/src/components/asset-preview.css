@@ -1,5 +1,8 @@
 .asset-card {
 	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 2.25rem;
+	column-gap: 0.5rem;
 	box-sizing: border-box;
 	width: min(100%, 360px);
 	min-height: 500px;
@@ -55,9 +58,7 @@
 }
 
 .asset-card__cost {
-	position: absolute;
-	top: 1rem;
-	right: 0.65rem;
+	align-self: start;
 	display: flex;
 	flex-direction: column;
 	gap: 0.35rem;
@@ -90,16 +91,18 @@
 
 .asset-card__combat {
 	display: flex;
+	flex-wrap: wrap;
 	justify-content: flex-end;
 	gap: 0.4rem;
 	margin: 0.75rem 0 0;
 }
 
 .asset-card__combat div {
-	min-width: 3.25rem;
+	min-width: min(100%, 3.25rem);
 	padding: 0.25rem;
 	border: 1px solid var(--asset-card-detail-border);
 	background: var(--asset-card-detail-background);
+	overflow-wrap: anywhere;
 	text-align: center;
 }
 
