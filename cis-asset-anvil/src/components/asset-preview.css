@@ -1,7 +1,7 @@
 .asset-card {
 	position: relative;
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) 2.25rem;
+	grid-template-columns: minmax(0, 1fr) 1.25rem;
 	column-gap: 0.5rem;
 	box-sizing: border-box;
 	width: min(100%, 360px);
