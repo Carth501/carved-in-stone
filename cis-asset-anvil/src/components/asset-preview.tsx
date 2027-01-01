@@ -212,7 +212,9 @@ function AssetPreview({
 											{block.items.map(
 												(item, itemIndex) => (
 													<li key={itemIndex}>
-														{renderFeatureRuns(item)}
+														{renderFeatureRuns(
+															item,
+														)}
 													</li>
 												),
 											)}
@@ -238,26 +240,38 @@ function AssetPreview({
 						)}
 					</div>
 				</div>
-				{(asset.cost.length > 0 ||
-					Number(asset.aspectlessCost) > 0) && (
-					<ul className="asset-card__cost" aria-label="Cost">
-						{Number(asset.aspectlessCost) > 0 && (
-							<li className="asset-card__aspectless-cost">
-								<img src={costIcon("Aspectless")} alt="" />
-								<span
-									aria-label={`${asset.aspectlessCost} aspectless cost`}
-								>
-									{asset.aspectlessCost}
-								</span>
-							</li>
+				<div className="asset-card__cost-container">
+					<div>
+						{(asset.cost.length > 0 ||
+							Number(asset.aspectlessCost) > 0) && (
+							<ul className="asset-card__cost" aria-label="Cost">
+								{Number(asset.aspectlessCost) > 0 && (
+									<li className="asset-card__aspectless-cost">
+										<img
+											src={costIcon("Aspectless")}
+											alt=""
+										/>
+										<span
+											aria-label={`${asset.aspectlessCost} aspectless cost`}
+										>
+											{asset.aspectlessCost}
+										</span>
+									</li>
+								)}
+								{sortAspectCosts(asset.cost).map(
+									({ cost, index }) => (
+										<li key={`${cost}-${index}`}>
+											<img
+												src={costIcon(cost)}
+												alt={`${cost} cost`}
+											/>
+										</li>
+									),
+								)}
+							</ul>
 						)}
-						{sortAspectCosts(asset.cost).map(({ cost, index }) => (
-							<li key={`${cost}-${index}`}>
-								<img src={costIcon(cost)} alt={`${cost} cost`} />
-							</li>
-						))}
-					</ul>
-				)}
+					</div>
+				</div>
 			</article>
 			{featuresOverflow && (
 				<p className="asset-card__overflow-warning" role="status">

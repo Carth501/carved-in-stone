@@ -1,6 +1,6 @@
 .asset-card {
-	--asset-cost-width: 1.5rem;
-	--asset-column-gap: 0.5rem;
+	--asset-cost-width: 2rem;
+	--asset-column-gap: 0.3rem;
 	--combat-overhang: calc(var(--asset-cost-width) + var(--asset-column-gap));
 	position: relative;
 	display: grid;
@@ -171,8 +171,8 @@
 .asset-card__cost li {
 	position: relative;
 	flex: none;
-	width: var(--asset-cost-width);
-	height: var(--asset-cost-width);
+	width: 1.25rem;
+	height: 1.25rem;
 }
 
 .asset-card__cost img {
@@ -188,7 +188,7 @@
 	place-items: center;
 	justify-content: center;
 	color: var(--cost-value-foreground);
-	font-size: 1.25rem;
+	font-size: 1.15rem;
 	font-weight: 700;
 }
 
@@ -224,10 +224,19 @@
 	font-weight: 700;
 }
 
+.asset-card__cost-container {
+  width: 100%;
+}
+
+.asset-card__cost-container > div {
+  padding: 0.125rem;
+}
+
 .asset-card__name,
 .asset-card__artwork,
 .asset-card__tags,
-.asset-card__combat > div {
+.asset-card__combat, 
+.asset-card__cost-container > div {
 	border: 3px solid var(--asset-card-solid-background);
 	box-shadow:
 		-2px 2px 0 1px rgb(0 0 0 / 42%),
