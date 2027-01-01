@@ -1,6 +1,6 @@
 import { getAssetBackground } from "./asset-background";
 import type { AspectCost } from "./asset-costs";
-import { costIcon } from "./asset-costs";
+import { costIcon, sortAspectCosts } from "./asset-costs";
 import "./asset-preview.css";
 import { parseTags } from "./asset-tags";
 
@@ -67,11 +67,6 @@ function AssetPreview({
 			</div>
 			{(asset.cost.length > 0 || Number(asset.aspectlessCost) > 0) && (
 				<ul className="asset-card__cost" aria-label="Cost">
-					{asset.cost.map((cost, index) => (
-						<li key={`${cost}-${index}`}>
-							<img src={costIcon(cost)} alt={`${cost} cost`} />
-						</li>
-					))}
 					{Number(asset.aspectlessCost) > 0 && (
 						<li className="asset-card__aspectless-cost">
 							<img src={costIcon("Aspectless")} alt="" />
@@ -82,6 +77,11 @@ function AssetPreview({
 							</span>
 						</li>
 					)}
+					{sortAspectCosts(asset.cost).map(({ cost, index }) => (
+						<li key={`${cost}-${index}`}>
+							<img src={costIcon(cost)} alt={`${cost} cost`} />
+						</li>
+					))}
 				</ul>
 			)}
 		</article>

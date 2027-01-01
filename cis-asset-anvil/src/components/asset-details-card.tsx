@@ -1,6 +1,6 @@
 import { X } from "lucide-react";
 import type { AspectCost } from "./asset-costs";
-import { aspectCosts, costIcon } from "./asset-costs";
+import { aspectCosts, costIcon, sortAspectCosts } from "./asset-costs";
 import type { Asset } from "./asset-preview";
 import { parseTags } from "./asset-tags";
 import {
@@ -93,27 +93,6 @@ function AssetDetailsCard({
 					className="flex min-h-10 flex-wrap items-center gap-2"
 					aria-label="Current cost"
 				>
-					{asset.cost.map((cost, index) => (
-						<button
-							key={`${cost}-${index}`}
-							type="button"
-							className="cost-remove"
-							aria-label={`Remove one ${cost} cost`}
-							onClick={() =>
-								onCostChange(
-									asset.cost.filter(
-										(_, costIndex) => costIndex !== index,
-									),
-								)
-							}
-						>
-							<img src={costIcon(cost)} alt="" />
-							<X
-								className="cost-remove__indicator"
-								aria-hidden="true"
-							/>
-						</button>
-					))}
 					{Number(asset.aspectlessCost) > 0 && (
 						<button
 							type="button"
@@ -136,6 +115,27 @@ function AssetDetailsCard({
 							/>
 						</button>
 					)}
+					{sortAspectCosts(asset.cost).map(({ cost, index }) => (
+						<button
+							key={`${cost}-${index}`}
+							type="button"
+							className="cost-remove"
+							aria-label={`Remove one ${cost} cost`}
+							onClick={() =>
+								onCostChange(
+									asset.cost.filter(
+										(_, costIndex) => costIndex !== index,
+									),
+								)
+							}
+						>
+							<img src={costIcon(cost)} alt="" />
+							<X
+								className="cost-remove__indicator"
+								aria-hidden="true"
+							/>
+						</button>
+					))}
 					{asset.cost.length === 0 &&
 						Number(asset.aspectlessCost) === 0 && (
 							<span className="text-sm text-muted-foreground">
