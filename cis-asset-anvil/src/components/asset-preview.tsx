@@ -73,10 +73,12 @@ function AssetPreview({
 	asset,
 	features,
 	showCombatValues,
+	showZeroCost,
 }: {
 	asset: Asset;
 	features: FeatureBlock[];
 	showCombatValues: boolean;
+	showZeroCost: boolean;
 }) {
 	const featureAreaRef = useRef<HTMLDivElement>(null);
 	const featureTextRef = useRef<HTMLDivElement>(null);
@@ -86,7 +88,10 @@ function AssetPreview({
 	const [featuresOverflow, setFeaturesOverflow] = useState(false);
 	const [detailsOverflow, setDetailsOverflow] = useState(false);
 	const tags = parseTags(asset.tags);
-	const hasCost = asset.cost.length > 0 || Number(asset.aspectlessCost) > 0;
+	const showZeroAspectlessCost =
+		showZeroCost && asset.cost.length === 0 && Number(asset.aspectlessCost) === 0;
+	const showAspectlessCost = Number(asset.aspectlessCost) > 0 || showZeroAspectlessCost;
+	const hasCost = asset.cost.length > 0 || showAspectlessCost;
 	const combatValues = [
 		{ label: "Offense", value: asset.offense },
 		{ label: "Defense", value: asset.defense },
@@ -159,6 +164,7 @@ function AssetPreview({
 		combatSize.height,
 		features,
 		showCombatValues,
+		showZeroCost,
 	]);
 
 	return (
@@ -245,16 +251,16 @@ function AssetPreview({
 					<div className="asset-card__cost-container">
 						<div>
 							<ul className="asset-card__cost" aria-label="Cost">
-								{Number(asset.aspectlessCost) > 0 && (
+								{showAspectlessCost && (
 									<li className="asset-card__aspectless-cost">
 										<img
 											src={costIcon("Aspectless")}
 											alt=""
 										/>
 										<span
-											aria-label={`${asset.aspectlessCost} aspectless cost`}
+											aria-label={`${showZeroAspectlessCost ? "0" : asset.aspectlessCost} aspectless cost`}
 										>
-											{asset.aspectlessCost}
+											{showZeroAspectlessCost ? "0" : asset.aspectlessCost}
 										</span>
 									</li>
 								)}

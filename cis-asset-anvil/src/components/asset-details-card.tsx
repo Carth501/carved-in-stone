@@ -18,19 +18,23 @@ import { Label } from "./ui/label";
 interface AssetDetailsCardProps {
 	asset: Asset;
 	tagInputError: boolean;
+	showZeroCost: boolean;
 	onAssetChange: (
 		field: "name" | "aspectlessCost" | "artwork" | "tags",
 		value: string,
 	) => void;
 	onCostChange: (cost: AspectCost[]) => void;
+	onShowZeroCostChange: (show: boolean) => void;
 	onTagInputErrorChange: (hasError: boolean) => void;
 }
 
 function AssetDetailsCard({
 	asset,
 	tagInputError,
+	showZeroCost,
 	onAssetChange,
 	onCostChange,
+	onShowZeroCostChange,
 	onTagInputErrorChange,
 }: AssetDetailsCardProps) {
 	const tags = parseTags(asset.tags);
@@ -187,6 +191,18 @@ function AssetDetailsCard({
 						}}
 						autoComplete="off"
 					/>
+				</div>
+				<div className="flex items-center gap-2">
+					<Checkbox
+						id="asset-show-zero-cost"
+						checked={showZeroCost}
+						onCheckedChange={(checked) =>
+							onShowZeroCostChange(checked === true)
+						}
+					/>
+					<Label htmlFor="asset-show-zero-cost" className="font-normal">
+						Show 0 when there is no cost
+					</Label>
 				</div>
 			</fieldset>
 

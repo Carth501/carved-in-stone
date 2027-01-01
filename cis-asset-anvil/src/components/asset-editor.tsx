@@ -42,6 +42,7 @@ const sampleFeatures: FeatureBlock[] = [
 function AssetEditor() {
 	const [asset, setAsset] = useState(initialAsset);
 	const [showCombatValues, setShowCombatValues] = useState(false);
+	const [showZeroCost, setShowZeroCost] = useState(false);
 	const [tagInputError, setTagInputError] = useState(false);
 	const selectedTypeTags = getCompatibleAssetTypeTags(parseTags(asset.tags));
 	const hasCreature = hasCreatureTag(selectedTypeTags);
@@ -85,8 +86,10 @@ function AssetEditor() {
 					<AssetDetailsCard
 						asset={asset}
 						tagInputError={tagInputError}
+						showZeroCost={showZeroCost}
 						onAssetChange={updateAsset}
 						onCostChange={updateCost}
+						onShowZeroCostChange={setShowZeroCost}
 						onTagInputErrorChange={setTagInputError}
 					/>
 					<CombatValuesCard
@@ -108,6 +111,7 @@ function AssetEditor() {
 					asset={asset}
 					features={sampleFeatures}
 					showCombatValues={displayCombatValues}
+					showZeroCost={showZeroCost}
 				/>
 			</section>
 		</main>
