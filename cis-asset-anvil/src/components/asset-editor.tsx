@@ -3,7 +3,7 @@ import AssetDetailsCard from "./asset-details-card";
 import CombatValuesCard from "./combat-values-card";
 import "./asset-editor.css";
 import AssetPreview from "./asset-preview";
-import type { Asset } from "./asset-preview";
+import type { Asset, FeatureBlock } from "./asset-preview";
 import type { AspectCost } from "./asset-costs";
 import { parseTags, hasCreatureTag } from "./asset-tags";
 import {
@@ -21,6 +21,23 @@ const initialAsset: Asset = {
 	defense: 0,
 	regeneration: 0,
 };
+
+const sampleFeatures: FeatureBlock[] = [
+	{
+		type: "paragraph",
+		runs: [
+			{ text: "Bloom ", bold: true },
+			{ text: "{b}: Gain strength from your surroundings.", italic: true },
+		],
+	},
+	{
+		type: "list",
+		items: [
+			[{ text: "Protect an allied asset." }],
+			[{ text: "Spend {b} to restore its defense." }],
+		],
+	},
+];
 
 function AssetEditor() {
 	const [asset, setAsset] = useState(initialAsset);
@@ -89,6 +106,7 @@ function AssetEditor() {
 				<h2 id="preview-heading">Preview</h2>
 				<AssetPreview
 					asset={asset}
+					features={sampleFeatures}
 					showCombatValues={displayCombatValues}
 				/>
 			</section>
