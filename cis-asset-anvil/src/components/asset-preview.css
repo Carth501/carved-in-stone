@@ -17,7 +17,7 @@
 	background: var(--asset-card-background);
 	box-shadow: var(--shadow);
 	color: var(--asset-card-foreground);
-	font-family: "Marcellus", serif;
+  	font-family: "Lora", serif;
 }
 
 .asset-card__body {
@@ -36,6 +36,7 @@
 	max-height: 25%;
 	overflow: hidden;
 	overflow-wrap: anywhere;
+	font-family: "Marcellus", serif;
 }
 
 .asset-card__artwork {
