@@ -1,6 +1,7 @@
 import { X } from "lucide-react";
 import type { AspectCost } from "./asset-costs";
 import { aspectCosts, costIcon, sortAspectCosts } from "./asset-costs";
+import { assetKeys, type AssetKey } from "./asset-keys";
 import type { Asset } from "./asset-preview";
 import { parseTags } from "./asset-tags";
 import {
@@ -19,10 +20,7 @@ interface AssetDetailsCardProps {
 	asset: Asset;
 	tagInputError: boolean;
 	showZeroCost: boolean;
-	onAssetChange: (
-		field: "name" | "aspectlessCost" | "artwork" | "tags",
-		value: string,
-	) => void;
+	onAssetChange: (field: AssetKey, value: string) => void;
 	onCostChange: (cost: AspectCost[]) => void;
 	onShowZeroCostChange: (show: boolean) => void;
 	onTagInputErrorChange: (hasError: boolean) => void;
@@ -74,7 +72,10 @@ function AssetDetailsCard({
 			selectedTags.has(availableTag),
 		);
 		onTagInputErrorChange(false);
-		onAssetChange("tags", [...otherTags, ...nextTypeTags].join(", "));
+		onAssetChange(
+			assetKeys.tags,
+			[...otherTags, ...nextTypeTags].join(", "),
+		);
 	}
 
 	return (
@@ -85,7 +86,7 @@ function AssetDetailsCard({
 					id="asset-name"
 					value={asset.name}
 					onChange={(event) =>
-						onAssetChange("name", event.target.value)
+						onAssetChange(assetKeys.name, event.target.value)
 					}
 					autoComplete="off"
 				/>
@@ -104,7 +105,7 @@ function AssetDetailsCard({
 							aria-label="Remove one aspectless cost"
 							onClick={() =>
 								onAssetChange(
-									"aspectlessCost",
+									assetKeys.aspectlessCost,
 									String(Number(asset.aspectlessCost) - 1),
 								)
 							}
@@ -182,12 +183,12 @@ function AssetDetailsCard({
 								(/^\d+$/.test(value) &&
 									Number.isSafeInteger(Number(value)))
 							) {
-								onAssetChange("aspectlessCost", value);
+								onAssetChange(assetKeys.aspectlessCost, value);
 							}
 						}}
 						onBlur={() => {
 							if (asset.aspectlessCost === "")
-								onAssetChange("aspectlessCost", "0");
+								onAssetChange(assetKeys.aspectlessCost, "0");
 						}}
 						autoComplete="off"
 					/>
@@ -200,7 +201,10 @@ function AssetDetailsCard({
 							onShowZeroCostChange(checked === true)
 						}
 					/>
-					<Label htmlFor="asset-show-zero-cost" className="font-normal">
+					<Label
+						htmlFor="asset-show-zero-cost"
+						className="font-normal"
+					>
 						Show 0 when there is no cost
 					</Label>
 				</div>
@@ -211,9 +215,9 @@ function AssetDetailsCard({
 				<Input
 					id="asset-artwork"
 					type="url"
-					value={asset.artwork}
+					value={asset.artworkUrl}
 					onChange={(event) =>
-						onAssetChange("artwork", event.target.value)
+						onAssetChange(assetKeys.artworkUrl, event.target.value)
 					}
 				/>
 			</div>
@@ -277,7 +281,7 @@ function AssetDetailsCard({
 					value={asset.tags}
 					onChange={(event) => {
 						onTagInputErrorChange(false);
-						onAssetChange("tags", event.target.value);
+						onAssetChange(assetKeys.tags, event.target.value);
 					}}
 					onBlur={(event) => {
 						onTagInputErrorChange(

@@ -15,7 +15,7 @@ export interface Asset {
 	name: string;
 	cost: AspectCost[];
 	aspectlessCost: string;
-	artwork: string;
+	artworkUrl: string;
 	tags: string;
 	offense: number;
 	defense: number;
@@ -89,8 +89,11 @@ function AssetPreview({
 	const [detailsOverflow, setDetailsOverflow] = useState(false);
 	const tags = parseTags(asset.tags);
 	const showZeroAspectlessCost =
-		showZeroCost && asset.cost.length === 0 && Number(asset.aspectlessCost) === 0;
-	const showAspectlessCost = Number(asset.aspectlessCost) > 0 || showZeroAspectlessCost;
+		showZeroCost &&
+		asset.cost.length === 0 &&
+		Number(asset.aspectlessCost) === 0;
+	const showAspectlessCost =
+		Number(asset.aspectlessCost) > 0 || showZeroAspectlessCost;
 	const hasCost = asset.cost.length > 0 || showAspectlessCost;
 	const combatValues = [
 		{ label: "Offense", value: asset.offense },
@@ -179,10 +182,10 @@ function AssetPreview({
 					<h3 className="asset-card__name">
 						{asset.name || "Untitled asset"}
 					</h3>
-					{asset.artwork.trim() && (
+					{asset.artworkUrl.trim() && (
 						<img
 							className="asset-card__artwork"
-							src={asset.artwork.trim()}
+							src={asset.artworkUrl.trim()}
 							alt=""
 						/>
 					)}
@@ -260,7 +263,9 @@ function AssetPreview({
 										<span
 											aria-label={`${showZeroAspectlessCost ? "0" : asset.aspectlessCost} aspectless cost`}
 										>
-											{showZeroAspectlessCost ? "0" : asset.aspectlessCost}
+											{showZeroAspectlessCost
+												? "0"
+												: asset.aspectlessCost}
 										</span>
 									</li>
 								)}

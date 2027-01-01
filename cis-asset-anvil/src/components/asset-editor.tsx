@@ -1,21 +1,22 @@
 import { useState } from "react";
-import AssetDetailsCard from "./asset-details-card";
-import CombatValuesCard from "./combat-values-card";
-import "./asset-editor.css";
-import AssetPreview from "./asset-preview";
-import type { Asset, FeatureBlock } from "./asset-preview";
 import type { AspectCost } from "./asset-costs";
-import { parseTags, hasCreatureTag } from "./asset-tags";
+import AssetDetailsCard from "./asset-details-card";
+import "./asset-editor.css";
+import { assetKeys } from "./asset-keys";
+import type { Asset, FeatureBlock } from "./asset-preview";
+import AssetPreview from "./asset-preview";
+import { hasCreatureTag, parseTags } from "./asset-tags";
 import {
 	getCompatibleAssetTypeTags,
 	hasConflictingAssetTypeTags,
 } from "./asset-type-tags";
+import CombatValuesCard from "./combat-values-card";
 
 const initialAsset: Asset = {
 	name: "",
 	cost: [],
 	aspectlessCost: "0",
-	artwork: "",
+	[assetKeys.artworkUrl]: "",
 	tags: "",
 	offense: 0,
 	defense: 0,
@@ -27,7 +28,10 @@ const sampleFeatures: FeatureBlock[] = [
 		type: "paragraph",
 		runs: [
 			{ text: "Bloom ", bold: true },
-			{ text: "{b}: Gain strength from your surroundings.", italic: true },
+			{
+				text: "{b}: Gain strength from your surroundings.",
+				italic: true,
+			},
 		],
 	},
 	{
