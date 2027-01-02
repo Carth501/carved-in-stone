@@ -1,6 +1,6 @@
 import { parseTags } from "./asset-tags";
 
-export const permanentTags = ["Creature", "Device", "Effect"] as const;
+export const permanentTags = ["Creature", "Device", "Effect", "Stone"] as const;
 export const ephemeralTags = ["Spell"] as const;
 export const assetTypeTags = [...permanentTags, ...ephemeralTags];
 
